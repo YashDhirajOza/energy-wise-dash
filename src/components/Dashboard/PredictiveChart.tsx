@@ -3,13 +3,16 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { TrendingUp } from "lucide-react";
 
 const data = [
-  { time: "00:00", actual: 45, predicted: 42, optimal: 40 },
-  { time: "04:00", actual: 38, predicted: 40, optimal: 36 },
-  { time: "08:00", actual: 65, predicted: 68, optimal: 62 },
-  { time: "12:00", actual: 82, predicted: 85, optimal: 78 },
-  { time: "16:00", actual: 78, predicted: 75, optimal: 72 },
-  { time: "20:00", actual: 55, predicted: 58, optimal: 52 },
-  { time: "24:00", actual: null, predicted: 48, optimal: 45 },
+  { time: "00:00", actual: 1200, predicted: 1180, optimal: 1150 },
+  { time: "03:00", actual: 950, predicted: 980, optimal: 920 },
+  { time: "06:00", actual: 1100, predicted: 1120, optimal: 1080 },
+  { time: "09:00", actual: 1650, predicted: 1680, optimal: 1620, peak: true },
+  { time: "12:00", actual: 2100, predicted: 2150, optimal: 2050 },
+  { time: "15:00", actual: 1980, predicted: 1950, optimal: 1900 },
+  { time: "18:00", actual: 2250, predicted: 2280, optimal: 2200, peak: true },
+  { time: "21:00", actual: 1450, predicted: 1480, optimal: 1420 },
+  { time: "24:00", actual: null, predicted: 1220, optimal: 1180 },
+  { time: "+3hr", actual: null, predicted: 1050, optimal: 1020 },
 ];
 
 export function PredictiveChart() {
@@ -18,7 +21,7 @@ export function PredictiveChart() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-primary" />
-          AI Predictive Analytics
+          2-Hour Predictive Analytics (15-min intervals)
         </CardTitle>
       </CardHeader>
       <CardContent>

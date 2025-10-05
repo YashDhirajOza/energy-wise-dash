@@ -4,6 +4,11 @@ import { EnergyFlow } from "@/components/Dashboard/EnergyFlow";
 import { PredictiveChart } from "@/components/Dashboard/PredictiveChart";
 import { AIInsights } from "@/components/Dashboard/AIInsights";
 import { EnergyBreakdown } from "@/components/Dashboard/EnergyBreakdown";
+import { ROICalculator } from "@/components/Dashboard/ROICalculator";
+import { CarbonImpact } from "@/components/Dashboard/CarbonImpact";
+import { SystemArchitecture } from "@/components/Dashboard/SystemArchitecture";
+import { PerformanceComparison } from "@/components/Dashboard/PerformanceComparison";
+import { TrainingProgress } from "@/components/Dashboard/TrainingProgress";
 import { Zap, TrendingDown, DollarSign, Gauge } from "lucide-react";
 
 const Index = () => {
@@ -16,32 +21,32 @@ const Index = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <MetricCard
             title="Current Consumption"
-            value="24.8 kW"
-            change="12% from last hour"
+            value="1,800 kW"
+            change="Peak hour: 2,250 kW"
             icon={Zap}
             trend="up"
             color="primary"
           />
           <MetricCard
-            title="Energy Savings"
-            value="34%"
-            change="18% vs. baseline"
+            title="Cost Savings (AI vs Rule-Based)"
+            value="36%"
+            change="Target: 40-50% (10K episodes)"
             icon={TrendingDown}
             trend="up"
             color="secondary"
           />
           <MetricCard
-            title="Cost Reduction"
-            value="$1,247"
-            change="This month"
+            title="Annual Savings"
+            value="₹1.66Cr"
+            change="Payback: 3.25 months"
             icon={DollarSign}
             trend="up"
             color="accent"
           />
           <MetricCard
-            title="System Efficiency"
-            value="94.2%"
-            change="3.5% improvement"
+            title="System Reliability"
+            value="100%"
+            change="Zero blackouts, 2 violations/day"
             icon={Gauge}
             trend="up"
             color="primary"
@@ -53,10 +58,31 @@ const Index = () => {
           <EnergyFlow />
         </div>
 
+        {/* Performance Comparison */}
+        <div className="mb-8">
+          <PerformanceComparison />
+        </div>
+
         {/* Charts & Insights */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           <PredictiveChart />
           <EnergyBreakdown />
+        </div>
+
+        {/* Training Progress */}
+        <div className="mb-8">
+          <TrainingProgress />
+        </div>
+
+        {/* System Architecture */}
+        <div className="mb-8">
+          <SystemArchitecture />
+        </div>
+
+        {/* ROI & Carbon Impact */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <ROICalculator />
+          <CarbonImpact />
         </div>
 
         {/* AI Insights */}
@@ -71,20 +97,20 @@ const Index = () => {
             </h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Deep RL Model Status</span>
+                <span className="text-sm text-muted-foreground">PPO Algorithm Status</span>
                 <span className="text-sm font-medium text-secondary">Active</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Prediction Accuracy</span>
-                <span className="text-sm font-medium">96.8%</span>
+                <span className="text-sm text-muted-foreground">Model Inference Time</span>
+                <span className="text-sm font-medium">0.43 ms</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Last Model Update</span>
-                <span className="text-sm font-medium">2 hours ago</span>
+                <span className="text-sm text-muted-foreground">Decisions Today</span>
+                <span className="text-sm font-medium">96 (every 15 min)</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Data Points Analyzed</span>
-                <span className="text-sm font-medium">1.2M today</span>
+                <span className="text-sm text-muted-foreground">Training Dataset</span>
+                <span className="text-sm font-medium">10-year synthetic</span>
               </div>
               <div className="pt-4 border-t border-border/50">
                 <div className="flex items-center gap-2">
